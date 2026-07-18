@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>石苔｜Inner Master 設計稿</title>
+  <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style>
+<style>
+  :root {
+    --shell: #EDEEEA;
+    --deck-surface: #FFFFFF;
+    --deck-ink: #24261F;
+    --deck-soft: #61645B;
+    --deck-line: #DEE0D9;
+    --deck-accent: #3E5545;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --shell: #101210;
+      --deck-surface: #191C19;
+      --deck-ink: #E7E9E3;
+      --deck-soft: #9DA197;
+      --deck-line: #2C302A;
+      --deck-accent: #A7C0AE;
+    }
+  }
+  :root[data-theme="dark"] {
+    --shell: #101210;
+    --deck-surface: #191C19;
+    --deck-ink: #E7E9E3;
+    --deck-soft: #9DA197;
+    --deck-line: #2C302A;
+    --deck-accent: #A7C0AE;
+  }
+  :root[data-theme="light"] {
+    --shell: #EDEEEA;
+    --deck-surface: #FFFFFF;
+    --deck-ink: #24261F;
+    --deck-soft: #61645B;
+    --deck-line: #DEE0D9;
+    --deck-accent: #3E5545;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--shell);
+    color: var(--deck-ink);
+    font-family: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif, h1, h2, h3, h4 {
+    font-family: "Noto Serif TC", "Songti TC", "Source Han Serif TC", Georgia, serif;
+    font-weight: 500;
+    text-wrap: balance;
+    line-height: 1.4;
+  }
+
+  .deck { max-width: 74rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+
+  .deck-head { padding-bottom: 1.75rem; border-bottom: 1px solid var(--deck-line); }
+  .eyebrow {
+    font-size: .74rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--deck-accent); margin: 0 0 .5rem;
+  }
+  .deck-head h1 { margin: 0 0 .6rem; font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .deck-head p { margin: 0; max-width: 36rem; color: var(--deck-soft); }
+
+  .variant { margin-top: 4rem; }
+
+  .variant-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem;
+  }
+  .variant-head h2 { margin: 0; font-size: 1.4rem; }
+  .variant-head .num {
+    font-size: .74rem; letter-spacing: .2em; color: var(--deck-soft);
+    display: block; margin-bottom: .2rem;
+  }
+  .variant-head p { margin: .4rem 0 0; max-width: 34rem; color: var(--deck-soft); font-size: .92rem; }
+
+  /* 比例條 */
+  .ratio { display: flex; flex-direction: column; gap: .5rem; min-width: 15rem; }
+  .ratio-bar { display: flex; height: 30px; border-radius: 3px; overflow: hidden; border: 1px solid var(--deck-line); }
+  .ratio-bar i { display: block; }
+  .ratio-legend { display: flex; gap: 1rem; font-size: .74rem; color: var(--deck-soft); }
+  .ratio-legend span { display: flex; align-items: center; gap: .35rem; }
+  .ratio-legend b { width: 9px; height: 9px; border-radius: 2px; display: block; }
+
+  .swatches { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1.25rem 0 1.5rem; }
+  .sw { display: flex; flex-direction: column; gap: .35rem; font-size: .68rem; color: var(--deck-soft); }
+  .sw i { width: 60px; height: 40px; border-radius: 3px; display: block; border: 1px solid rgba(0,0,0,.08); }
+
+  .window {
+    border: 1px solid var(--deck-line); border-radius: 6px; overflow: hidden;
+    box-shadow: 0 18px 40px -30px rgba(0,0,0,.5);
+  }
+  .chrome {
+    display: flex; align-items: center; gap: .75rem; padding: .6rem 1rem;
+    background: var(--deck-surface); border-bottom: 1px solid var(--deck-line);
+  }
+  .dots { display: flex; gap: .35rem; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--deck-line); display: block; }
+  .url { font-size: .74rem; color: var(--deck-soft); }
+
+  /* ============ 網站骨架（三個變體共用，只換色） ============ */
+
+  .site { background: var(--bg); color: var(--fg); }
+
+  .site-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; padding: 1.3rem 2rem; flex-wrap: wrap;
+    background: var(--nav-bg); border-bottom: 1px solid var(--hair);
+  }
+  .wordmark { font-family: "Noto Serif TC", "Songti TC", Georgia, serif; font-size: 1.1rem; letter-spacing: .06em; color: var(--nav-fg); }
+  .wordmark span { display: block; font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; opacity: .6; }
+  .site-links { display: flex; gap: 1.4rem; font-size: .84rem; flex-wrap: wrap; }
+  .site-links a { color: var(--nav-fg); opacity: .75; text-decoration: none; }
+  .site-links a:hover { opacity: 1; }
+
+  .btn {
+    display: inline-block; padding: .78rem 1.6rem; font-size: .88rem; letter-spacing: .04em;
+    text-decoration: none; border-radius: var(--radius); border: 1px solid transparent;
+    background: var(--btn-bg); color: var(--btn-fg); transition: opacity 200ms ease;
+  }
+  .btn:hover { opacity: .87; }
+  .btn:focus-visible { outline: 2px solid var(--earth); outline-offset: 3px; }
+  .btn-sm { padding: .48rem 1.1rem; font-size: .78rem; }
+  .btn-ghost { background: transparent; color: var(--nav-fg); border-color: var(--hair); }
+
+  .hero { padding: 6rem 2rem 5rem; text-align: center; background: var(--hero-bg); color: var(--hero-fg); }
+  .hero h2 { margin: 0 auto 1rem; font-size: clamp(1.8rem, 4vw, 2.9rem); max-width: 21ch; }
+  .hero p { margin: 0 auto 2.2rem; max-width: 30ch; opacity: .8; }
+  .hero-actions { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; }
+  .hero .btn-ghost { color: var(--hero-fg); border-color: currentColor; opacity: .75; }
+
+  .block { padding: 4.5rem 2rem; }
+  .inner { max-width: 58rem; margin: 0 auto; }
+  .block-earth { background: var(--earth-wash); }
+
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
+  .section-head h3 { margin: 0; font-size: 1.4rem; color: var(--head-fg); }
+  .section-head a { font-size: .8rem; color: var(--fg); opacity: .6; text-decoration: none; border-bottom: 1px solid var(--hair); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.6rem; }
+  .card { background: var(--card-bg); border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { aspect-ratio: 3/2; width: 100%; display: block; }
+  .card-body { padding: 1.15rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .55rem; }
+  .card-date { font-size: .7rem; letter-spacing: .12em; color: var(--earth-ink); }
+  .card h4 { margin: 0; font-size: 1.02rem; line-height: 1.5; color: var(--head-fg); }
+  .pull { margin: 0; padding-left: .85rem; border-left: 2px solid var(--earth); font-size: .85rem; opacity: .72; line-height: 1.7; }
+
+  .band { padding: 4.5rem 2rem; text-align: center; background: var(--band-bg); color: var(--band-fg); }
+  .band h3 { margin: 0 0 .7rem; font-size: 1.5rem; color: var(--band-fg); }
+  .band p { margin: 0 auto 2rem; max-width: 32ch; opacity: .82; }
+  .band .btn { background: var(--band-btn-bg); color: var(--band-btn-fg); }
+
+  .site-foot {
+    padding: 2.2rem 2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-size: .78rem; background: var(--foot-bg); color: var(--foot-fg);
+  }
+  .site-foot a { color: inherit; text-decoration: none; opacity: .75; }
+
+  /* ---------- 樣板一：苔原 ---------- */
+  .v-tundra {
+    --radius: 2px;
+    --green: #33463A; --green-2: #5B7362; --earth: #A55B3C; --earth-ink: #8C4A2F;
+    --earth-wash: #E6DDD0; --bg: #F4F3EE; --fg: #24261F; --hair: #D6D3C8;
+    --nav-bg: #F4F3EE; --nav-fg: #33463A;
+    --hero-bg: #33463A; --hero-fg: #F4F3EE;
+    --head-fg: #33463A; --card-bg: #FFFFFF;
+    --btn-bg: #A55B3C; --btn-fg: #FFFFFF;
+    --band-bg: #E6DDD0; --band-fg: #33463A; --band-btn-bg: #33463A; --band-btn-fg: #F4F3EE;
+    --foot-bg: #33463A; --foot-fg: #D8D5CB;
+  }
+
+  /* ---------- 樣板二：深林 ---------- */
+  .v-forest {
+    --radius: 0px;
+    --green: #1F2E24; --green-2: #3D5445; --earth: #C69B57; --earth-ink: #8A6A2F;
+    --earth-wash: #E6DCC9; --bg: #E6DCC9; --fg: #262319; --hair: #D2C6AE;
+    --nav-bg: #1F2E24; --nav-fg: #E6DCC9;
+    --hero-bg: #1F2E24; --hero-fg: #E6DCC9;
+    --head-fg: #1F2E24; --card-bg: #F1EADD;
+    --btn-bg: #C69B57; --btn-fg: #1F2E24;
+    --band-bg: #1F2E24; --band-fg: #E6DCC9; --band-btn-bg: #C69B57; --band-btn-fg: #1F2E24;
+    --foot-bg: #16211A; --foot-fg: #B9AE97;
+  }
+
+  /* ---------- 樣板三：石苔 ---------- */
+  .v-lichen {
+    --radius: 10px;
+    --green: #6E8471; --green-2: #93A796; --earth: #9C8B78; --earth-ink: #7A6A58;
+    --earth-wash: #EFEAE1; --bg: #FBFAF7; --fg: #33332E; --hair: #E4E0D6;
+    --nav-bg: #FBFAF7; --nav-fg: #4E6152;
+    --hero-bg: #EFEAE1; --hero-fg: #3B4B3F;
+    --head-fg: #4E6152; --card-bg: #FFFFFF;
+    --btn-bg: #4E6152; --btn-fg: #FBFAF7;
+    --band-bg: #6E8471; --band-fg: #FBFAF7; --band-btn-bg: #FBFAF7; --band-btn-fg: #4E6152;
+    --foot-bg: #EFEAE1; --foot-fg: #6B6558;
+  }
+
+  .caption { margin: 1rem 0 0; font-size: .8rem; color: var(--deck-soft); }
+
+  @media (max-width: 760px) {
+    .block, .band { padding: 3.2rem 1.4rem; }
+    .hero { padding: 4rem 1.4rem 3.4rem; }
+    .site-nav { padding: 1.1rem 1.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    .single-preview { max-width: 76rem; margin: 0 auto; padding: 2.25rem 1.5rem 6rem; }
+    .single-preview-label { margin: 0 0 1.4rem; color: #74776f; font: 11px/1.5 "PingFang TC", sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .single-preview > section { margin-top: 0; }
+  </style>
+</head>
+<body class="classic-single">
+  <main class="single-preview">
+    <p class="single-preview-label">樣板 06・石苔</p>
+    <section class="variant">
+    <div class="variant-head">
+      <div>
+        <span class="num">樣板三</span>
+        <h2 class="serif">石苔</h2>
+        <p>兩個顏色都降飽和度。綠是石頭上的苔，大地色是灰褐而不是橘。留白最多、圓角最柔、對比最低——三個裡面最接近你說的「乾淨簡約」，也最不會跟她的形象照打架。代價是個性最淡。</p>
+      </div>
+      <div class="ratio">
+        <div class="ratio-bar">
+          <i style="background:#4E6152; width:38%"></i>
+          <i style="background:#6E8471; width:27%"></i>
+          <i style="background:#EFEAE1; width:22%"></i>
+          <i style="background:#9C8B78; width:13%"></i>
+        </div>
+        <div class="ratio-legend">
+          <span><b style="background:#4E6152"></b>綠 65%</span>
+          <span><b style="background:#9C8B78"></b>大地 35%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="swatches">
+      <div class="sw"><i style="background:#4E6152"></i>#4E6152 深苔</div>
+      <div class="sw"><i style="background:#6E8471"></i>#6E8471 石苔</div>
+      <div class="sw"><i style="background:#EFEAE1"></i>#EFEAE1 米灰</div>
+      <div class="sw"><i style="background:#9C8B78"></i>#9C8B78 灰褐</div>
+      <div class="sw"><i style="background:#FBFAF7"></i>#FBFAF7 底色</div>
+    </div>
+
+    <div class="window">
+      <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">www.inner-master.com</div></div>
+      <div class="site v-lichen">
+        <nav class="site-nav">
+          <div class="wordmark">Inner Master<span>內在導師</span></div>
+          <div class="site-links"><a href="#">關於我</a><a href="#">服務項目</a><a href="#">課程脈絡</a><a href="#">文章</a></div>
+          <a href="#" class="btn btn-sm">預約個案</a>
+        </nav>
+        <div class="hero">
+          <h2>療癒不是把自己修好，是想起自己本來就完整</h2>
+          <p>我是 Ingrid，靈氣療癒師。這裡寫我一路走來的體會。</p>
+          <div class="hero-actions">
+            <a href="#" class="btn">預約個案</a>
+            <a href="#" class="btn btn-ghost">認識我</a>
+          </div>
+        </div>
+        <section class="block">
+          <div class="inner">
+            <div class="section-head"><h3>最新文章</h3><a href="#">看全部</a></div>
+            <div class="cards">
+              <article class="card">
+                <svg class="thumb" viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="200" fill="#6E8471" opacity=".14"></rect>
+                  <circle cx="150" cy="100" r="52" fill="#6E8471" opacity=".26"></circle>
+                  <circle cx="150" cy="100" r="28" fill="#9C8B78" opacity=".30"></circle>
+                </svg>
+                <div class="card-body">
+                  <span class="card-date">2026 . 06 . 28</span>
+                  <h4>我為什麼從設計轉身走進療癒</h4>
+                  <p class="pull">那年我把作品集關掉，才發現自己從來沒有替內在留過一頁。</p>
+                </div>
+              </article>
+              <article class="card">
+                <svg class="thumb" viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="200" fill="#EFEAE1"></rect>
+                  <path d="M0 150 Q75 100 150 142 T300 126 L300 200 L0 200Z" fill="#6E8471" opacity=".30"></path>
+                </svg>
+                <div class="card-body">
+                  <span class="card-date">2026 . 06 . 14</span>
+                  <h4>靈氣是什麼？先放下你聽過的說法</h4>
+                  <p class="pull">它不神秘，也不需要你相信。它只要求你願意安靜地坐一下。</p>
+                </div>
+              </article>
+              <article class="card">
+                <svg class="thumb" viewBox="0 0 300 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                  <rect width="300" height="200" fill="#9C8B78" opacity=".20"></rect>
+                  <rect x="118" y="40" width="64" height="120" rx="32" fill="#6E8471" opacity=".28"></rect>
+                </svg>
+                <div class="card-body">
+                  <span class="card-date">2026 . 05 . 30</span>
+                  <h4>個案結束後，那些沒說出口的眼淚</h4>
+                  <p class="pull">身體比語言誠實。它會在你以為早就放下的地方，突然鬆開。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="band">
+          <div class="inner">
+            <h3>想找人陪你走一段嗎</h3>
+            <p>個案採預約制。挑一個你方便的時段，其他的交給我。</p>
+            <a href="#" class="btn">看可預約時段</a>
+          </div>
+        </section>
+        <footer class="site-foot">
+          <div>© 2026 Inner Master ・ Ingrid</div>
+          <div class="site-links"><a href="#">Instagram</a><a href="#">LINE</a><a href="#">Podcast</a></div>
+        </footer>
+      </div>
+    </div>
+    <p class="caption">大地色出場方式：化進灰褐調的卡片、頁尾與細節裡，不搶戲。圓角 10px。</p>
+  </section>
+  </main>
+</body>
+</html>

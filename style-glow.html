@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>掌 Energy Glow｜Inner Master 設計稿</title>
+  <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style>
+<style>
+  :root {
+    --shell-bg: #EDEEE9;
+    --shell-surface: #FFFFFF;
+    --shell-ink: #23251F;
+    --shell-soft: #63665C;
+    --shell-line: #DBDDD5;
+    --shell-accent: #4B5B4E;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --shell-bg: #111310;
+      --shell-surface: #191C18;
+      --shell-ink: #E9EAE4;
+      --shell-soft: #9EA197;
+      --shell-line: #2B2E28;
+      --shell-accent: #9FB6A4;
+    }
+  }
+  :root[data-theme="dark"] {
+    --shell-bg: #111310; --shell-surface: #191C18; --shell-ink: #E9EAE4;
+    --shell-soft: #9EA197; --shell-line: #2B2E28; --shell-accent: #9FB6A4;
+  }
+  :root[data-theme="light"] {
+    --shell-bg: #EDEEE9; --shell-surface: #FFFFFF; --shell-ink: #23251F;
+    --shell-soft: #63665C; --shell-line: #DBDDD5; --shell-accent: #4B5B4E;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--shell-bg); color: var(--shell-ink);
+    font-family: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 76rem; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+  /* ---- deck intro ---- */
+  .deck-head { padding-bottom: 2rem; border-bottom: 1px solid var(--shell-line); }
+  .eyebrow { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--shell-accent); margin: 0 0 .7rem; }
+  .deck-head h1 { margin: 0 0 .8rem; font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 600; text-wrap: balance; }
+  .deck-head p { margin: 0 0 1.4rem; max-width: 42rem; color: var(--shell-soft); }
+  .deck-head .note {
+    font-size: .86rem; background: var(--shell-surface); border: 1px solid var(--shell-line);
+    border-radius: 8px; padding: .9rem 1.1rem; max-width: 42rem; color: var(--shell-soft);
+  }
+  .deck-head .note b { color: var(--shell-ink); }
+
+  .jump { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  .jump a {
+    font-size: .82rem; padding: .5rem 1rem; border: 1px solid var(--shell-line);
+    border-radius: 100px; text-decoration: none; color: var(--shell-ink); background: var(--shell-surface);
+  }
+
+  /* ---- direction section ---- */
+  .direction { margin-top: 5rem; scroll-margin-top: 2rem; }
+  .dir-head { margin-bottom: 1.6rem; }
+  .dir-head .num { font-size: .72rem; letter-spacing: .2em; color: var(--shell-soft); text-transform: uppercase; }
+  .dir-head h2 { margin: .3rem 0 .6rem; font-size: 1.7rem; font-weight: 600; }
+  .dir-head .concept { margin: 0 0 1rem; max-width: 46rem; color: var(--shell-soft); font-size: .96rem; }
+  .dir-meta { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start; margin-bottom: 1.6rem; }
+  .swatches { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .sw { width: 42px; height: 30px; border-radius: 3px; border: 1px solid rgba(0,0,0,.12); }
+  .type-sample { font-size: .78rem; color: var(--shell-soft); }
+  .type-sample .lg { display: block; font-size: 1.3rem; margin-bottom: .2rem; }
+
+  .windows { display: flex; flex-direction: column; gap: 2.4rem; }
+  .win-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  @media (max-width: 880px) { .win-row { grid-template-columns: 1fr; } }
+
+  .window { border: 1px solid var(--shell-line); border-radius: 6px; overflow: hidden; background: var(--shell-surface); box-shadow: 0 20px 44px -34px rgba(0,0,0,.55); }
+  .chrome { display: flex; align-items: center; gap: .7rem; padding: .55rem 1rem; border-bottom: 1px solid var(--shell-line); }
+  .dots { display: flex; gap: .32rem; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--shell-line); display: block; }
+  .win-label { font-size: .72rem; color: var(--shell-soft); }
+  .caption { margin: .9rem 0 0; font-size: .82rem; color: var(--shell-soft); max-width: 40rem; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* =====================================================================
+     方向一：息 Ensō — 墨圈呼吸，極簡留白
+     ===================================================================== */
+  .site-enso {
+    --bg: #F7F6F1; --card: #FDFCF9; --ink: #21231D; --soft: #6C6F62;
+    --accent: #4B5B4E; --hair: #DEDCD1;
+    background: var(--bg); color: var(--ink);
+    font-family: "Songti TC", "Noto Serif TC", serif;
+  }
+  .enso-body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; }
+
+  .enso-nav {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    padding: 1.6rem 2.2rem; border-bottom: 1px solid var(--hair);
+  }
+  .enso-mark { font-size: 1.05rem; letter-spacing: .08em; }
+  .enso-mark span { display: block; font-family: "PingFang TC", sans-serif; font-size: .58rem; letter-spacing: .32em; text-transform: uppercase; color: var(--soft); margin-top: .2rem; }
+  .enso-links { display: flex; gap: 1.5rem; font-size: .82rem; font-family: "PingFang TC", sans-serif; flex-wrap: wrap; }
+  .enso-links a { text-decoration: none; opacity: .7; }
+  .enso-links a:hover { opacity: 1; }
+
+  .enso-btn {
+    display: inline-block; padding: .7rem 1.7rem; font-size: .82rem; letter-spacing: .05em;
+    text-decoration: none; border-radius: 100px; font-family: "PingFang TC", sans-serif;
+    border: 1px solid var(--accent); transition: opacity .2s;
+  }
+  .enso-btn:hover { opacity: .8; }
+  .enso-btn.solid { background: var(--accent); color: #F7F6F1; border-color: var(--accent); }
+  .enso-btn.ghost { background: transparent; color: var(--ink); }
+  .enso-btn.sm { padding: .45rem 1.15rem; font-size: .76rem; }
+
+  .enso-hero { position: relative; padding: 5.5rem 2.2rem 5rem; text-align: center; overflow: hidden; }
+  .enso-ring {
+    position: absolute; top: 50%; left: 50%; width: 30rem; height: 30rem;
+    transform: translate(-50%, -50%); opacity: .55; pointer-events: none;
+  }
+  .enso-ring path {
+    fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round;
+    stroke-dasharray: 900; stroke-dashoffset: 900; animation: enso-draw 3.6s ease-out .2s forwards;
+  }
+  @keyframes enso-draw { to { stroke-dashoffset: 60; } }
+  .enso-hero-inner { position: relative; z-index: 1; }
+  .enso-eyebrow { font-family: "PingFang TC", sans-serif; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--soft); margin-bottom: 1.2rem; }
+  .enso-hero h2 { margin: 0 auto 1.1rem; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 500; max-width: 18ch; line-height: 1.55; }
+  .enso-hero p { font-family: "PingFang TC", sans-serif; margin: 0 auto 2.2rem; max-width: 26ch; color: var(--soft); }
+  .enso-actions { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+
+  .enso-block { padding: 4rem 2.2rem; }
+  .enso-inner { max-width: 46rem; margin: 0 auto; }
+  .enso-shead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.4rem; font-family: "PingFang TC", sans-serif; }
+  .enso-shead h3 { margin: 0; font-family: "Songti TC", serif; font-size: 1.25rem; font-weight: 500; }
+  .enso-shead a { font-size: .8rem; opacity: .6; text-decoration: none; border-bottom: 1px solid var(--hair); }
+
+  .enso-articles { display: flex; flex-direction: column; }
+  .enso-article { display: flex; gap: 1.3rem; padding: 1.6rem 0; border-top: 1px solid var(--hair); font-family: "PingFang TC", sans-serif; }
+  .enso-article:last-child { border-bottom: 1px solid var(--hair); }
+  .enso-thumb { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; }
+  .enso-a-body { flex: 1; min-width: 0; }
+  .enso-date { font-size: .68rem; letter-spacing: .1em; color: var(--soft); }
+  .enso-article h4 { margin: .3rem 0 .5rem; font-size: 1rem; font-family: "Songti TC", serif; font-weight: 500; }
+  .enso-pull { margin: 0; padding-left: .8rem; border-left: 1px solid var(--accent); font-size: .84rem; color: var(--soft); line-height: 1.7; }
+
+  .enso-band { padding: 4.5rem 2.2rem; text-align: center; border-top: 1px solid var(--hair); }
+  .enso-band h3 { margin: 0 0 .7rem; font-size: 1.35rem; font-weight: 500; }
+  .enso-band p { font-family: "PingFang TC", sans-serif; margin: 0 auto 1.8rem; max-width: 28ch; color: var(--soft); }
+
+  .enso-foot { padding: 2rem 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .76rem; font-family: "PingFang TC", sans-serif; color: var(--soft); border-top: 1px solid var(--hair); }
+  .enso-foot a { text-decoration: none; opacity: .8; }
+
+  /* about / blog page variants for Ensō */
+  .enso-about-grid { display: grid; grid-template-columns: 11rem 1fr; gap: 2.4rem; align-items: start; }
+  @media (max-width: 640px) { .enso-about-grid { grid-template-columns: 1fr; } }
+  .enso-portrait { width: 11rem; height: 11rem; border-radius: 50%; overflow: hidden; }
+  .enso-quote { margin: 1.6rem 0 0; padding: 1.4rem 0 0 1rem; border-left: 1px solid var(--accent); font-style: italic; font-size: .96rem; color: var(--soft); font-family: "PingFang TC", sans-serif; }
+  .enso-creds { list-style: none; margin: 1.4rem 0 0; padding: 0; font-family: "PingFang TC", sans-serif; font-size: .84rem; color: var(--soft); display: flex; flex-direction: column; gap: .5rem; }
+  .enso-creds li::before { content: "— "; }
+
+  /* =====================================================================
+     方向二：掌 Energy Glow — 暗夜暖光，掌心溫度
+     ===================================================================== */
+  .site-glow {
+    --bg: #12140F; --card: #1B1E17; --ink: #EDEAE0; --soft: #9C9C8E;
+    --gold: #C9A253; --sage: #6E8B72; --hair: #2A2D24;
+    background: var(--bg); color: var(--ink);
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  .glow-serif { font-family: "Noto Serif TC", "Songti TC", serif; }
+
+  .glow-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.7rem 2.2rem; border-bottom: 1px solid var(--hair); }
+  .glow-mark { font-size: 1.05rem; letter-spacing: .1em; }
+  .glow-mark span { display: block; font-size: .56rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-top: .25rem; }
+  .glow-links { display: flex; gap: 1.5rem; font-size: .82rem; flex-wrap: wrap; }
+  .glow-links a { text-decoration: none; color: var(--soft); }
+  .glow-links a:hover { color: var(--ink); }
+
+  .glow-btn { display: inline-block; padding: .75rem 1.75rem; font-size: .84rem; letter-spacing: .04em; text-decoration: none; border-radius: 2px; border: 1px solid transparent; transition: opacity .2s; }
+  .glow-btn:hover { opacity: .85; }
+  .glow-btn.solid { background: var(--gold); color: #14150D; }
+  .glow-btn.ghost { background: transparent; color: var(--ink); border-color: #3A3D33; }
+  .glow-btn.sm { padding: .48rem 1.2rem; font-size: .78rem; }
+
+  .glow-hero { position: relative; padding: 6.5rem 2.2rem 5.5rem; text-align: center; overflow: hidden; }
+  .glow-orb {
+    position: absolute; top: 46%; left: 50%; width: 34rem; height: 34rem; transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(201,162,83,.28) 0%, rgba(110,139,114,.14) 42%, rgba(18,20,15,0) 72%);
+    border-radius: 50%; animation: glow-breathe 4.5s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes glow-breathe { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .85; } 50% { transform: translate(-50%,-50%) scale(1.12); opacity: 1; } }
+  .glow-hero-inner { position: relative; z-index: 1; }
+  .glow-eyebrow { font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.3rem; }
+  .glow-hero h2 { margin: 0 auto 1.1rem; font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.55rem); max-width: 18ch; line-height: 1.5; letter-spacing: .01em; }
+  .glow-hero p { margin: 0 auto 2.3rem; max-width: 26ch; color: var(--soft); }
+  .glow-actions { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; }
+
+  .glow-block { padding: 4.5rem 2.2rem; }
+  .glow-inner { max-width: 58rem; margin: 0 auto; }
+  .glow-shead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.2rem; flex-wrap: wrap; gap: .6rem; }
+  .glow-shead h3 { margin: 0; font-size: 1.3rem; font-weight: 500; }
+  .glow-shead a { font-size: .8rem; color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--hair); }
+
+  .glow-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.4rem; }
+  .glow-card { background: var(--card); border-top: 2px solid var(--gold); border-radius: 0 0 4px 4px; overflow: hidden; display: flex; flex-direction: column; }
+  .glow-thumb { aspect-ratio: 3/2; width: 100%; display: block; }
+  .glow-card-body { padding: 1.1rem 1.25rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; }
+  .glow-date { font-size: .68rem; letter-spacing: .1em; color: var(--gold); }
+  .glow-card h4 { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .glow-pull { margin: 0; padding-left: .8rem; border-left: 2px solid var(--sage); font-size: .84rem; color: var(--soft); line-height: 1.7; }
+
+  .glow-band { padding: 5rem 2.2rem; text-align: center; }
+  .glow-band h3 { margin: 0 0 .7rem; font-size: 1.4rem; font-weight: 500; }
+  .glow-band p { margin: 0 auto 2rem; max-width: 30ch; color: var(--soft); }
+
+  .glow-foot { padding: 2.2rem 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .78rem; color: var(--soft); border-top: 1px solid var(--hair); }
+  .glow-foot a { text-decoration: none; color: var(--soft); }
+
+  .glow-about-grid { display: grid; grid-template-columns: 13rem 1fr; gap: 2.6rem; align-items: start; }
+  @media (max-width: 640px) { .glow-about-grid { grid-template-columns: 1fr; } }
+  .glow-portrait { width: 13rem; height: 13rem; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px var(--hair), 0 0 60px -10px rgba(201,162,83,.35); }
+  .glow-quote { margin: 1.6rem 0 0; padding: 1.4rem 1.5rem; background: var(--card); border-left: 2px solid var(--gold); font-style: italic; font-size: .96rem; color: var(--soft); border-radius: 0 4px 4px 0; }
+  .glow-creds { list-style: none; margin: 1.4rem 0 0; padding: 0; font-size: .84rem; color: var(--soft); display: flex; flex-direction: column; gap: .55rem; }
+  .glow-creds li::before { content: "◦ "; color: var(--gold); }
+
+  /* =====================================================================
+     方向三：脈 Root Structure — 編輯感、結構化、根系線條
+     ===================================================================== */
+  .site-root {
+    --bg: #F1EEE3; --card: #FAF8EF; --ink: #2A2620; --soft: #736A5C;
+    --root: #4A3A2E; --moss: #566149; --clay: #A65C3B; --hair: #DDD6C4;
+    background: var(--bg); color: var(--ink);
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  .root-serif { font-family: "Songti TC", "Noto Serif TC", serif; }
+
+  .root-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.5rem 2.2rem; background: var(--root); color: #EFE9DC; }
+  .root-mark { font-size: 1.05rem; letter-spacing: .06em; }
+  .root-mark span { display: block; font-size: .56rem; letter-spacing: .28em; text-transform: uppercase; opacity: .65; margin-top: .2rem; }
+  .root-links { display: flex; gap: 1.4rem; font-size: .82rem; flex-wrap: wrap; }
+  .root-links a { text-decoration: none; color: #EFE9DC; opacity: .78; }
+  .root-links a:hover { opacity: 1; }
+
+  .root-btn { display: inline-block; padding: .72rem 1.7rem; font-size: .84rem; text-decoration: none; border: 1.5px solid transparent; transition: opacity .2s; }
+  .root-btn:hover { opacity: .85; }
+  .root-btn.solid { background: var(--clay); color: #FAF6EC; }
+  .root-btn.ghost { background: transparent; color: #EFE9DC; border-color: #6B5D4C; }
+  .root-btn.sm { padding: .46rem 1.15rem; font-size: .78rem; }
+
+  .root-hero { position: relative; padding: 4.5rem 2.2rem 4rem; display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; }
+  @media (max-width: 680px) { .root-hero { grid-template-columns: 1fr; } }
+  .root-eyebrow { font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--clay); margin-bottom: 1rem; }
+  .root-hero h2 { margin: 0 0 1.1rem; font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.42; text-align: left; }
+  .root-hero p { margin: 0 0 2rem; color: var(--soft); max-width: 30ch; }
+  .root-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .root-line-art { width: 100%; }
+  .root-line-art path { fill: none; stroke: var(--moss); stroke-width: 1.3; }
+
+  .root-block { padding: 3.6rem 2.2rem; }
+  .root-inner { max-width: 62rem; margin: 0 auto; }
+  .root-shead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem; flex-wrap: wrap; gap: .6rem; }
+  .root-shead h3 { margin: 0; font-size: 1.3rem; font-weight: 600; }
+  .root-shead a { font-size: .8rem; color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--hair); }
+
+  .root-masonry { column-count: 3; column-gap: 1.4rem; }
+  @media (max-width: 780px) { .root-masonry { column-count: 2; } }
+  @media (max-width: 520px) { .root-masonry { column-count: 1; } }
+  .root-card { break-inside: avoid; margin-bottom: 1.4rem; background: var(--card); border: 1px solid var(--hair); display: flex; flex-direction: column; }
+  .root-thumb { width: 100%; display: block; }
+  .root-card-body { padding: 1.05rem 1.2rem 1.35rem; display: flex; flex-direction: column; gap: .5rem; }
+  .root-date { font-size: .68rem; letter-spacing: .1em; color: var(--clay); }
+  .root-card h4 { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .root-pull { margin: 0; padding-left: .8rem; border-left: 2px solid var(--clay); font-size: .84rem; color: var(--soft); line-height: 1.7; }
+
+  .root-band { padding: 4rem 2.2rem; text-align: left; background: var(--root); color: #EFE9DC; }
+  .root-band .root-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .root-band h3 { margin: 0 0 .4rem; font-size: 1.3rem; font-weight: 600; }
+  .root-band p { margin: 0; color: #C9C2AE; max-width: 30ch; }
+
+  .root-foot { padding: 2rem 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .78rem; color: var(--soft); border-top: 1px solid var(--hair); }
+  .root-foot a { text-decoration: none; color: var(--soft); }
+
+  .root-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem; align-items: start; }
+  @media (max-width: 680px) { .root-about-grid { grid-template-columns: 1fr; } }
+  .root-portrait { width: 100%; aspect-ratio: 4/5; display: block; }
+  .root-quote { margin: 1.5rem 0 0; padding: 1.2rem 1.3rem; background: var(--card); border-left: 3px solid var(--clay); font-style: italic; font-size: .95rem; color: var(--soft); }
+  .root-creds { list-style: none; margin: 1.3rem 0 0; padding: 0; font-size: .84rem; color: var(--soft); display: flex; flex-direction: column; gap: .5rem; }
+  .root-creds li::before { content: "／ "; color: var(--clay); }
+</style>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    .single-preview { max-width: 76rem; margin: 0 auto; padding: 2.25rem 1.5rem 6rem; }
+    .single-preview-label { margin: 0 0 1.4rem; color: #74776f; font: 11px/1.5 "PingFang TC", sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .single-preview > section { margin-top: 0; }
+  </style>
+</head>
+<body class="v3-single">
+  <main class="single-preview">
+    <p class="single-preview-label">方向 02・掌 Energy Glow</p>
+    <section class="direction" id="dir-glow">
+    <div class="dir-head">
+      <span class="num">方向二</span>
+      <h2>掌 Energy Glow</h2>
+      <p class="concept">靈感來自個案進行時的實際感受——關燈、安靜、掌心貼近身體時那圈慢慢擴散的暖。整個方向大膽走暗色調，暖金色的光暈在標題後面緩緩呼吸（4.5 秒一輪，模擬吐納），是三個方向裡唯一的深色版本，質感偏向精品／專業療癒空間，而不是小清新部落格。</p>
+    </div>
+    <div class="dir-meta">
+      <div class="swatches">
+        <div class="sw" style="background:#12140F"></div>
+        <div class="sw" style="background:#C9A253"></div>
+        <div class="sw" style="background:#6E8B72"></div>
+        <div class="sw" style="background:#EDEAE0"></div>
+      </div>
+      <div class="type-sample" style="color:#9C9C8E;">
+        <span class="lg" style="font-family:'Noto Serif TC',serif;color:#EDEAE0;">療癒不是把自己修好</span>
+        標題：Noto Serif TC（細，寬字距）／ 內文：PingFang TC ／ 唯一亮色 = 暖金
+      </div>
+    </div>
+
+    <div class="windows">
+      <div class="window">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="win-label">首頁 A ・ 文章導向</div></div>
+        <div class="site-glow">
+          <nav class="glow-nav">
+            <div class="glow-mark glow-serif">Inner Master<span>內在導師</span></div>
+            <div class="glow-links"><a href="#">關於我</a><a href="#">服務項目</a><a href="#">課程脈絡</a><a href="#">文章</a></div>
+            <a href="#" class="glow-btn ghost sm">預約個案</a>
+          </nav>
+          <div class="glow-hero">
+            <div class="glow-orb"></div>
+            <div class="glow-hero-inner">
+              <p class="glow-eyebrow">Reiki ・ Ingrid</p>
+              <h2 class="glow-serif">療癒不是把自己修好，是想起自己本來就完整</h2>
+              <p>我是 Ingrid，靈氣療癒師。這裡寫我一路走來的體會。</p>
+              <div class="glow-actions">
+                <a href="#" class="glow-btn solid">看文章</a>
+                <a href="#" class="glow-btn ghost">預約個案</a>
+              </div>
+            </div>
+          </div>
+          <section class="glow-block">
+            <div class="glow-inner">
+              <div class="glow-shead"><h3 class="glow-serif">最新文章</h3><a href="#">看全部</a></div>
+              <div class="glow-cards">
+                <article class="glow-card">
+                  <svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><circle cx="150" cy="100" r="55" fill="#C9A253" opacity=".22"/></svg>
+                  <div class="glow-card-body"><span class="glow-date">2026 . 06 . 28</span><h4>我為什麼從設計轉身走進療癒</h4><p class="glow-pull">那年我把作品集關掉，才發現自己從來沒有替內在留過一頁。</p></div>
+                </article>
+                <article class="glow-card">
+                  <svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><path d="M0 150 Q75 100 150 142 T300 126 L300 200 L0 200Z" fill="#6E8B72" opacity=".3"/></svg>
+                  <div class="glow-card-body"><span class="glow-date">2026 . 06 . 14</span><h4>靈氣是什麼？先放下你聽過的說法</h4><p class="glow-pull">它不神秘，也不需要你相信。它只要求你願意安靜地坐一下。</p></div>
+                </article>
+                <article class="glow-card">
+                  <svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><rect x="118" y="40" width="64" height="120" rx="32" fill="#C9A253" opacity=".2"/></svg>
+                  <div class="glow-card-body"><span class="glow-date">2026 . 05 . 30</span><h4>個案結束後，那些沒說出口的眼淚</h4><p class="glow-pull">身體比語言誠實。它會在你以為早就放下的地方，突然鬆開。</p></div>
+                </article>
+              </div>
+            </div>
+          </section>
+          <section class="glow-band">
+            <h3 class="glow-serif">想找人陪你走一段嗎</h3>
+            <p>個案採預約制。挑一個你方便的時段，其他的交給我。</p>
+            <a href="#" class="glow-btn solid">看可預約時段</a>
+          </section>
+          <footer class="glow-foot">
+            <div>© 2026 Inner Master ・ Ingrid</div>
+            <div class="glow-links"><a href="#">Instagram</a><a href="#">LINE</a><a href="#">Podcast</a></div>
+          </footer>
+        </div>
+      </div>
+
+      <div class="win-row">
+        <div class="window">
+          <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="win-label">首頁 B ・ 預約導向（hero 對照）</div></div>
+          <div class="site-glow">
+            <nav class="glow-nav">
+              <div class="glow-mark glow-serif">Inner Master<span>內在導師</span></div>
+              <div class="glow-links"><a href="#">關於我</a><a href="#">文章</a></div>
+              <a href="#" class="glow-btn ghost sm">預約個案</a>
+            </nav>
+            <div class="glow-hero">
+              <div class="glow-orb"></div>
+              <div class="glow-hero-inner">
+                <p class="glow-eyebrow">Reiki ・ Ingrid</p>
+                <h2 class="glow-serif">療癒不是把自己修好，是想起自己本來就完整</h2>
+                <p>我是 Ingrid，靈氣療癒師。這裡寫我一路走來的體會。</p>
+                <div class="glow-actions">
+                  <a href="#" class="glow-btn solid">預約個案</a>
+                  <a href="#" class="glow-btn ghost">看文章</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window">
+          <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="win-label">關於我</div></div>
+          <div class="site-glow">
+            <nav class="glow-nav">
+              <div class="glow-mark glow-serif">Inner Master<span>內在導師</span></div>
+              <div class="glow-links"><a href="#">服務項目</a><a href="#">文章</a></div>
+              <a href="#" class="glow-btn ghost sm">預約個案</a>
+            </nav>
+            <section class="glow-block">
+              <div class="glow-inner glow-about-grid">
+                <div class="glow-portrait"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1B1E17"/><circle cx="50" cy="42" r="20" fill="#C9A253" opacity=".28"/><path d="M18 92 Q50 52 82 92 Z" fill="#6E8B72" opacity=".22"/></svg></div>
+                <div>
+                  <p class="glow-eyebrow">關於我</p>
+                  <h3 class="glow-serif" style="margin:0 0 1rem;font-size:1.3rem;font-weight:500;">先說結論：我沒有把自己修好，我只是慢慢想起來</h3>
+                  <p style="color:#9C9C8E;font-size:.92rem;">我在設計產業待了十年，直到某一年決定把作品集關掉，回頭照顧那個總是最後一個被想起的自己。靈氣是我學會安靜下來的方式，也是我現在想陪你練習的事。</p>
+                  <ul class="glow-creds">
+                    <li>日式靈氣第一階（Reiki I）・2022</li>
+                    <li>日式靈氣第二階（Reiki II）・2023</li>
+                    <li>靈氣教師認證・2024</li>
+                    <li>個案實務時數 300+ 小時</li>
+                  </ul>
+                  <p class="glow-quote">「我不會告訴你會發生什麼，因為每個人的身體記得的方式都不一樣。我只負責把空間空出來。」</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="window">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="win-label">部落格列表</div></div>
+        <div class="site-glow">
+          <nav class="glow-nav">
+            <div class="glow-mark glow-serif">Inner Master<span>內在導師</span></div>
+            <div class="glow-links"><a href="#">關於我</a><a href="#">服務項目</a></div>
+            <a href="#" class="glow-btn ghost sm">預約個案</a>
+          </nav>
+          <section class="glow-block">
+            <div class="glow-inner">
+              <p class="glow-eyebrow">文章</p>
+              <div class="glow-cards">
+                <article class="glow-card"><svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><circle cx="150" cy="100" r="55" fill="#C9A253" opacity=".22"/></svg><div class="glow-card-body"><span class="glow-date">2026 . 06 . 28</span><h4>我為什麼從設計轉身走進療癒</h4><p class="glow-pull">那年我把作品集關掉，才發現自己從來沒有替內在留過一頁。</p></div></article>
+                <article class="glow-card"><svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><path d="M0 150 Q75 100 150 142 T300 126 L300 200 L0 200Z" fill="#6E8B72" opacity=".3"/></svg><div class="glow-card-body"><span class="glow-date">2026 . 06 . 14</span><h4>靈氣是什麼？先放下你聽過的說法</h4><p class="glow-pull">它不神秘，也不需要你相信。它只要求你願意安靜地坐一下。</p></div></article>
+                <article class="glow-card"><svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><rect x="118" y="40" width="64" height="120" rx="32" fill="#C9A253" opacity=".2"/></svg><div class="glow-card-body"><span class="glow-date">2026 . 05 . 30</span><h4>個案結束後，那些沒說出口的眼淚</h4><p class="glow-pull">身體比語言誠實。它會在你以為早就放下的地方，突然鬆開。</p></div></article>
+                <article class="glow-card"><svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><circle cx="150" cy="100" r="60" fill="none" stroke="#C9A253" stroke-width="4" opacity=".3"/></svg><div class="glow-card-body"><span class="glow-date">2026 . 05 . 12</span><h4>你不需要「準備好」才能開始</h4><p class="glow-pull">我遇過最常見的猶豫，是覺得自己還不夠平靜、不夠乾淨。療癒沒有門檻。</p></div></article>
+                <article class="glow-card"><svg class="glow-thumb" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="#1B1E17"/><path d="M100 140 Q150 60 200 140Z" fill="#6E8B72" opacity=".3"/></svg><div class="glow-card-body"><span class="glow-date">2026 . 04 . 30</span><h4>手放上去之後，我在等什麼</h4><p class="glow-pull">不是等奇蹟，是等一個人願意先停下來。</p></div></article>
+              </div>
+            </div>
+          </section>
+          <footer class="glow-foot">
+            <div>© 2026 Inner Master ・ Ingrid</div>
+            <div class="glow-links"><a href="#">Instagram</a><a href="#">LINE</a><a href="#">Podcast</a></div>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <p class="caption">全站唯一深色方向：暖金光暈呼吸效果模擬「掌心傳來溫度」的個案體感，質感偏精品／專業。風險：暗色系需要品質夠好的形象照撐場，若照片解析度或光線普通，暗背景反而會顯得廉價；且「療癒＝溫暖親切」的既定印象在暗色調上要靠文案語氣去平衡，避免顯得冷。</p>
+  </section>
+  </main>
+</body>
+</html>

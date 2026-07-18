@@ -3,82 +3,285 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>Inner Master 設計稿預覽</title>
   <style>
     :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", sans-serif;
-      color: #243129;
-      background: #f4f5f0;
+      --paper: #f1efe7;
+      --paper-deep: #e7e3d7;
+      --ink: #24261f;
+      --muted: #6c7067;
+      --moss: #33463a;
+      --moss-soft: #5b7362;
+      --clay: #8f5236;
+      --line: rgba(36, 38, 31, 0.14);
+      --bar-height: 122px;
+      font-family: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
     }
 
+    * { box-sizing: border-box; }
+
+    html,
     body {
+      width: 100%;
+      height: 100%;
       margin: 0;
-      padding: 48px 24px;
+      overflow: hidden;
     }
 
-    main {
-      max-width: 720px;
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background:
+        radial-gradient(circle at 5% 0%, rgba(91, 115, 98, 0.15), transparent 25rem),
+        radial-gradient(circle at 95% 15%, rgba(143, 82, 54, 0.08), transparent 24rem),
+        var(--paper);
+    }
+
+    .switcher {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      min-height: var(--bar-height);
+      padding: 15px clamp(16px, 3vw, 42px) 13px;
+      color: #f5f1e7;
+      background: rgba(40, 55, 45, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 16px 40px rgba(22, 28, 23, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .switcher-inner {
+      display: flex;
+      align-items: center;
+      gap: clamp(22px, 4vw, 56px);
+      max-width: 1440px;
       margin: 0 auto;
     }
 
-    h1 {
-      margin: 0 0 32px;
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-      font-weight: 650;
-      letter-spacing: 0.02em;
+    .identity {
+      flex: 0 0 auto;
+      padding-right: clamp(20px, 3vw, 44px);
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .design-list {
-      display: grid;
-      gap: 16px;
+    .identity p {
+      margin: 0 0 3px;
+      color: #c5b9a3;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
     }
 
-    a {
-      display: block;
-      padding: 24px;
-      color: inherit;
-      text-decoration: none;
-      background: #fff;
-      border: 1px solid #dce1d9;
-      border-radius: 12px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    a:hover,
-    a:focus-visible {
-      border-color: #718373;
-      transform: translateY(-2px);
-    }
-
-    .label {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 3px 9px;
-      color: #fff;
-      background: #49634e;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-
-    p {
+    .identity h1 {
       margin: 0;
-      line-height: 1.7;
+      font-family: "Songti TC", "Noto Serif TC", serif;
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 500;
+      letter-spacing: 0.045em;
+      white-space: nowrap;
+    }
+
+    .style-nav {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .style-nav-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 8px;
+      color: rgba(245, 241, 231, 0.55);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+    }
+
+    .style-nav-label strong {
+      color: #d9cdb9;
+      font-weight: 400;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      margin: 0;
+      padding: 0 0 3px;
+      overflow-x: auto;
+      list-style: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: max-content;
+      padding: 10px 14px;
+      color: rgba(245, 241, 231, 0.68);
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .tab::before {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      content: "";
+      background: var(--dot, #c5b9a3);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+    }
+
+    .tab:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .tab[aria-selected="true"] {
+      color: var(--ink);
+      background: #f5f1e7;
+      border-color: #f5f1e7;
+    }
+
+    .tab:focus-visible {
+      outline: 2px solid #d3aa72;
+      outline-offset: 2px;
+    }
+
+    .new-mark {
+      color: #d3aa72;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    .tab[aria-selected="true"] .new-mark { color: var(--clay); }
+
+    .viewer-shell {
+      position: fixed;
+      inset: var(--bar-height) 0 0;
+      padding: 14px 14px 0;
+    }
+
+    .viewer-frame {
+      width: 100%;
+      height: 100%;
+      background: #faf9f5;
+      border: 1px solid rgba(36, 38, 31, 0.13);
+      border-bottom: 0;
+      border-radius: 7px 7px 0 0;
+      box-shadow: 0 18px 55px rgba(29, 36, 30, 0.16);
+    }
+
+    .loading {
+      position: absolute;
+      inset: 14px 14px 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-family: "Songti TC", serif;
+      letter-spacing: 0.08em;
+      background: var(--paper);
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+
+    .viewer-shell.is-ready .loading { opacity: 0; }
+
+    @media (max-width: 760px) {
+      :root { --bar-height: 142px; }
+
+      .switcher { padding: 12px 14px 10px; }
+      .switcher-inner { display: block; }
+      .identity { display: flex; align-items: baseline; gap: 10px; padding: 0 0 9px; border: 0; }
+      .identity p { margin: 0; }
+      .identity h1 { font-size: 17px; }
+      .style-nav-label { margin-bottom: 6px; }
+      .style-nav-label span { display: none; }
+      .tab { padding: 9px 12px; font-size: 12px; }
+      .viewer-shell { padding: 8px 8px 0; }
+      .loading { inset: 8px 8px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Inner Master 設計稿預覽</h1>
-    <div class="design-list">
-      <a href="v3-three-directions.html">
-        <span class="label">最新</span>
-        <p>2026-07-12 三個全新方向 息 Ensō／掌 Energy Glow／脈 Root Structure</p>
-      </a>
-      <a href="green65-earth35.html">
-        <p>2026-07-09 綠 65／大地 35 三樣板 苔原／深林／石苔</p>
-      </a>
+  <header class="switcher">
+    <div class="switcher-inner">
+      <div class="identity">
+        <p>Design Review</p>
+        <h1>Inner Master 設計稿</h1>
+      </div>
+
+      <nav class="style-nav" aria-label="設計風格選擇">
+        <div class="style-nav-label">
+          <strong>選擇風格</strong>
+          <span>共 6 款・點選即可切換</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="六款設計風格">
+          <button class="tab" role="tab" type="button" data-file="style-enso.html" style="--dot:#647866" aria-selected="true">
+            息 Ensō <span class="new-mark">NEW</span>
+          </button>
+          <button class="tab" role="tab" type="button" data-file="style-glow.html" style="--dot:#c9a253" aria-selected="false">
+            掌 Energy Glow <span class="new-mark">NEW</span>
+          </button>
+          <button class="tab" role="tab" type="button" data-file="style-root.html" style="--dot:#a65c3b" aria-selected="false">
+            脈 Root Structure <span class="new-mark">NEW</span>
+          </button>
+          <button class="tab" role="tab" type="button" data-file="style-tundra.html" style="--dot:#5b7362" aria-selected="false">苔原</button>
+          <button class="tab" role="tab" type="button" data-file="style-forest.html" style="--dot:#253c31" aria-selected="false">深林</button>
+          <button class="tab" role="tab" type="button" data-file="style-stone.html" style="--dot:#7a806e" aria-selected="false">石苔</button>
+        </div>
+      </nav>
     </div>
+  </header>
+
+  <main class="viewer-shell" aria-live="polite">
+    <div class="loading">正在展開設計稿⋯</div>
+    <iframe
+      class="viewer-frame"
+      title="息 Ensō 設計稿"
+      src="style-enso.html"
+    ></iframe>
   </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll('.tab')];
+    const frame = document.querySelector('.viewer-frame');
+    const shell = document.querySelector('.viewer-shell');
+
+    function selectStyle(tab) {
+      const { file } = tab.dataset;
+
+      tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+      tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      frame.title = `${tab.childNodes[0].textContent.trim()} 設計稿`;
+
+      shell.classList.remove('is-ready');
+      frame.src = file;
+    }
+
+    tabs.forEach((tab) => tab.addEventListener('click', () => selectStyle(tab)));
+
+    frame.addEventListener('load', () => {
+      shell.classList.add('is-ready');
+    });
+  </script>
 </body>
 </html>
